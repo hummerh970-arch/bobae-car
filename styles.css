@@ -451,3 +451,5 @@
 .power-torque-field .field-control.has-suffix input{padding-right:42px;padding-left:10px}
 .power-torque-field .field-suffix{right:8px;font-size:11px}
 .required-mark{top:6px;right:8px;transform:none;font-size:12px;line-height:1}
+.logo-state::before{content:'✓';border:1px solid #f0d4bf;background:#fff1e6;color:#b95c29;font-weight:900}
+.logo-state.has-logo::before{border-color:#d2ebda}
