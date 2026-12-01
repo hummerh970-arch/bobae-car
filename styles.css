@@ -524,3 +524,32 @@
  .editor-main>.card .form-grid.compact .setting-group .choice-pill{min-height:35px;padding:7px 5px;font-size:10px}
  .palette-color-fields{grid-template-columns:1fr}
 }
+
+/* Voice and caption controls: grouped cards with a clearer order */
+.editor-main>.card .voice-box{display:grid;gap:10px;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.editor-main>.card .voice-box>.check-row{align-items:center;gap:11px;margin:0;padding:13px 14px;border:1px solid #e8e9ed;border-radius:13px;background:#fafbfc;color:#424651}
+.editor-main>.card .voice-box>.check-row input{flex:0 0 17px;width:17px;height:17px;margin:0;accent-color:var(--orange)}
+.editor-main>.card .voice-box>.check-row span{display:block;min-width:0}
+.editor-main>.card .voice-box>.check-row b{display:block;font-size:13px;line-height:1.4}
+.editor-main>.card .voice-box>.check-row small{display:block;margin-top:3px;color:#858993;font-size:11px;font-weight:500;line-height:1.5}
+.editor-main>.card .voice-box>.form-grid{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:0;padding:13px;border:1px solid #e8e9ed;border-radius:13px;background:#fff}
+.editor-main>.card .voice-box>.form-grid .field{min-width:0;gap:7px;color:#585c66;font-size:11px}
+.editor-main>.card .voice-box>.form-grid .field input[type=file]{height:40px;padding:7px 9px;border-radius:10px;font-size:11px}
+.editor-main>.card .voice-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.editor-main>.card .voice-actions .secondary{min-height:38px;padding:8px 11px;border-radius:10px;font-size:11px;white-space:nowrap}
+.editor-main>.card .voice-actions .text-button{min-height:36px;padding:7px 2px;font-size:11px}
+.editor-main>.card .voice-box>.setting-group{gap:10px;margin:0;padding:13px;border:1px solid #e8e9ed;border-radius:13px;background:#fafbfc;color:#454954}
+.editor-main>.card .voice-box>.setting-group>span{font-size:12px;font-weight:800}
+.editor-main>.card .voice-box>.setting-group .choice-row{gap:8px}
+.editor-main>.card .voice-box>.setting-group .choice-pill{min-height:36px;padding:7px 12px;font-size:11px}
+@media(max-width:680px){
+ .editor-main>.card .voice-box{gap:9px}
+ .editor-main>.card .voice-box>.check-row{padding:12px}
+ .editor-main>.card .voice-box>.form-grid{grid-template-columns:1fr;gap:10px;padding:11px}
+ .editor-main>.card .voice-actions{justify-content:space-between}
+ .editor-main>.card .voice-actions .secondary{flex:1}
+ .editor-main>.card .voice-actions .text-button{padding-inline:5px}
+ .editor-main>.card .voice-box>.setting-group{padding:12px}
+ .editor-main>.card .voice-box>.setting-group .choice-row{gap:6px}
+ .editor-main>.card .voice-box>.setting-group .choice-pill{flex:1;justify-content:center;padding-inline:7px}
+}
