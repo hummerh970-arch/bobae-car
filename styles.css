@@ -453,3 +453,10 @@
 .required-mark{top:6px;right:8px;transform:none;font-size:12px;line-height:1}
 .logo-state::before{content:'✓';border:1px solid #f0d4bf;background:#fff1e6;color:#b95c29;font-weight:900}
 .logo-state.has-logo::before{border-color:#d2ebda}
+.logo-control{align-items:center;flex-wrap:wrap;gap:8px;min-height:38px}
+.logo-state{height:36px;gap:7px;padding:6px 10px;border:1px solid #e89a64;border-radius:10px;background:#fff7f0;color:#a95a2d;white-space:nowrap}
+.logo-state::before{width:18px;height:18px;border-radius:50%;background:#fff1e6;color:#b95c29;font-size:11px}
+.logo-state.has-logo{border-color:#cce6d4;background:#f2fbf5;color:#347b53}
+.logo-state.has-logo::before{background:#eaf6ee;color:#347b53;border-color:#d2ebda}
+.logo-control .secondary{height:36px;min-height:36px;min-width:110px;padding:7px 12px;border:1px solid #dedfe5;border-radius:10px;background:#fff;color:#444751;font-size:12px;font-weight:700}
+@media(max-width:680px){.logo-state small{max-width:120px}.logo-control .secondary{min-width:110px}}
