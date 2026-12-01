@@ -492,6 +492,23 @@
 .custom-palette-preview b{font-size:14px}
 .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
 .modal-actions button{min-width:94px;padding:11px 16px;border-radius:11px}
+.palette-create-button{display:inline-flex;align-items:center;min-height:36px;margin-top:10px!important;padding:8px 13px;border-radius:20px;background:#fff;color:#777b83;font-size:12px;font-weight:700}
+.palette-create-button:hover{border-color:#e18b50;color:#cb7136;background:#fff8f3}
+.palette-grid .palette-create{min-height:0;padding:0;border:0;background:transparent}
+.format-grid{gap:10px;margin-top:2px}
+.format{position:relative;display:flex;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 8px 11px;border-radius:14px;transition:border-color .15s,background .15s,box-shadow .15s}
+.format .ratio-icon{height:22px;margin:0 0 2px;color:#8b8f99;font-size:19px;line-height:1}
+.format>b{font-size:14px;line-height:1.25}
+.format small{margin-top:3px;font-size:10px;line-height:1.3}
+.format.selected{box-shadow:inset 0 0 0 1px #f0d2be}
+.format.selected .ratio-icon{color:var(--orange)}
+.format.selected::after{content:"✓";position:absolute;top:7px;right:8px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#f8ddca;color:#a95522;font-size:10px;font-weight:900}
+.editor-main>.card .form-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.editor-main>.card .form-grid.compact .setting-group{min-width:0;gap:9px;margin:0;padding:12px;border:1px solid #e8e9ed;border-radius:13px;background:#fafbfc;color:#515560;font-size:12px}
+.editor-main>.card .form-grid.compact .setting-group>span{font-size:12px;font-weight:800;color:#454954}
+.editor-main>.card .form-grid.compact .setting-group .choice-row{display:flex;gap:6px;flex-wrap:nowrap}
+.editor-main>.card .form-grid.compact .setting-group .choice-pill{flex:1;min-width:0;min-height:36px;padding:7px 8px;font-size:11px;white-space:nowrap}
+.editor-main>.card .form-grid.compact .setting-group .hint{margin:0;font-size:10px;line-height:1.4}
 @media(max-width:680px){
  .editor-main>.card{padding:16px;margin-bottom:12px}
  .template-grid{grid-template-columns:1fr;gap:7px}
@@ -501,5 +518,9 @@
  .template-card>small{margin-top:2px;font-size:10px}
  .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .palette{min-height:68px}
+ .format{min-height:82px;padding:9px 6px}
+ .editor-main>.card .form-grid.compact{gap:8px;margin-top:12px}
+ .editor-main>.card .form-grid.compact .setting-group{gap:8px;padding:10px}
+ .editor-main>.card .form-grid.compact .setting-group .choice-pill{min-height:35px;padding:7px 5px;font-size:10px}
  .palette-color-fields{grid-template-columns:1fr}
 }
