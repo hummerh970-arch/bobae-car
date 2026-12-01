@@ -17,6 +17,7 @@ const defaults = {
  history: { accident:"미확인", flood:"미확인", totalLoss:"미확인", floodTotalLoss:"미확인", damage:"미확인", repair:"미확인", ownerChanges:"미확인", owners:"미확인", repaint:"미확인", replacement:"미확인", usage:"미확인", warranty:"미확인" }
 };
 const state = Object.assign({}, defaults, saved, { photos:[], narrationFile:null, logoImage:null, resultUrl:"", busy:false });
+if(Number(state.duration)===40)state.duration=60;
 state.vehicle = Object.assign({}, defaults.vehicle, saved.vehicle || {});
 if(state.vehicle.listingType==="트럭"||state.vehicle.listingType==="특장")state.vehicle.listingType="트럭·특장";
 state.history = Object.assign({}, defaults.history, saved.history || {});
@@ -187,7 +188,7 @@ function renderStep3(){
   '<button class="palette palette-create" data-action="custom-palette">＋ 내 팔레트 만들기</button>';
  const ratios=["9:16","1:1","16:9"].map(x=>'<button class="format '+(state.ratio===x?"selected":"")+'" data-action="ratio" data-value="'+x+'"><span class="ratio-icon">'+(x==="9:16"?"▯":x==="1:1"?"□":"▱")+'</span><b>'+x+'</b><small>'+(x==="9:16"?"릴스 · 쇼츠":x==="1:1"?"피드":"유튜브 · 웹")+'</small></button>').join("");
  const resolution=["720","1080"].map(x=>'<button class="choice-pill '+(state.resolution===Number(x)?"selected":"")+'" data-action="resolution" data-value="'+x+'">'+x+'p</button>').join("");
- const durations=[15,25,40].map(x=>'<button class="choice-pill '+(state.duration===x?"selected":"")+'" data-action="duration" data-value="'+x+'">'+x+'초</button>').join("");
+ const durations=[15,25,60].map(x=>'<button class="choice-pill '+(state.duration===x?"selected":"")+'" data-action="duration" data-value="'+x+'">'+x+'초</button>').join("");
  const music=musicStyles.map(x=>'<button class="choice-pill '+(state.music===x?"selected":"")+'" data-action="music" data-value="'+x+'">'+x+'</button>').join("");
  const voiceLabel=ttsReady?"한국어 AI 음성 연결됨":"AI 음성 서버 미연결";
  const captionStyles=["기본","강조","미니멀"].map(x=>'<button class="choice-pill '+(state.captionStyle===x?"selected":"")+'" data-action="caption-style" data-value="'+x+'">'+x+'</button>').join("");
@@ -205,7 +206,7 @@ function render(){
  document.documentElement.style.setProperty("--orange","#ef6d32");
  if(state.step===1)renderStep1(); else if(state.step===2)renderStep2(); else if(state.step===3)renderStep3(); else renderResult();
 }
-function recommendedDuration(n){return n<=12?15:n<=20?25:40}
+function recommendedDuration(n){return n<=12?15:n<=20?25:60}
 function toast(message){
  let box=$("#toasts"); if(!box)return;
  const node=document.createElement("div");node.className="toast";node.textContent=message;box.append(node);
