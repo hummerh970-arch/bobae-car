@@ -192,10 +192,10 @@ function renderStep3(){
  const music=musicStyles.map(x=>'<button class="choice-pill '+(state.music===x?"selected":"")+'" data-action="music" data-value="'+x+'">'+x+'</button>').join("");
  const voiceLabel=ttsReady?"한국어 AI 음성 연결됨":"AI 음성 서버 미연결";
  const captionStyles=["기본","강조","미니멀"].map(x=>'<button class="choice-pill '+(state.captionStyle===x?"selected":"")+'" data-action="caption-style" data-value="'+x+'">'+x+'</button>').join("");
- app.innerHTML=shell('<section class="editor-layout"><div class="editor-main"><div class="section-top"><div><h1>영상 설정</h1><p class="lead">스타일과 비율을 선택하고, 음성·음악·자막을 확인하세요.</p></div></div><section class="card"><p class="eyebrow">영상 스타일</p><div class="template-grid">'+choices+'</div></section><section class="card"><p class="eyebrow">브랜드 색상 조합</p><div class="palette-grid">'+paletteButtons+'</div></section><section class="card"><p class="eyebrow">화면 비율</p><div class="format-grid">'+ratios+'</div><div class="form-grid compact"><div class="setting-group"><span>출력 해상도</span><div class="choice-row">'+resolution+'</div></div><div class="setting-group"><span>영상 길이</span><div class="choice-row">'+durations+'</div><small class="hint">사진 '+state.photos.length+'장 기준 추천 '+recommendedDuration(state.photos.length)+'초 · 직접 변경 가능</small></div></div></section><section class="card"><p class="eyebrow">배경 음악</p><div class="choice-row">'+music+'</div><label class="range-row"><span>음악 음량</span><input id="music-volume" type="range" min="0" max="60" value="'+state.musicVolume+'"><b>'+state.musicVolume+'%</b></label><p class="hint">선택한 분위기에 맞춘 브라우저 생성 음악을 영상 오디오 트랙에 포함합니다.</p></section><section class="card"><p class="eyebrow">내레이션 · 차량 정보 자막</p><div class="voice-box"><label class="check-row"><input type="checkbox" data-action="voice" '+(state.voice?"checked":"")+'><span><b>내레이션 추가</b><small>'+esc(voiceLabel)+' · 차량 정보를 바탕으로 소개 원고를 만들고 영상에 음성을 추가합니다. 음성 파일을 올리거나 AI 음성 서버를 연결해 사용할 수 있습니다.</small></span></label><div class="form-grid"><label class="field">음성 파일<input id="voice-file" type="file" accept="audio/*"></label><div class="voice-actions"><button class="secondary" data-action="voice-preview">음성 미리 듣기</button><button class="text-button" data-action="script-preview">한국어 원고 보기</button></div></div><label class="check-row"><input type="checkbox" data-action="captions" '+(state.captions?"checked":"")+'><span><b>차량 정보 자막 표시</b><small>차량의 핵심 정보를 장면에 표시합니다.</small></span></label><div class="setting-group"><span>자막 스타일</span><div class="choice-row">'+captionStyles+'</div></div></div></section><section class="card"><p class="eyebrow">미리보기</p><div class="live-preview"><div class="preview-phone" id="preview-phone"></div><div><h3>'+esc(carTitle()||"내 차량 영상")+'</h3><p>'+state.photos.length+'장 · '+state.duration+'초 · '+state.ratio+' · '+state.resolution+'p</p><p>'+esc((templates.find(t=>t.name===state.template)||templates[0]).desc)+'</p><p class="hint">최종 영상을 만들기 전에 차량 정보와 가격을 확인하세요.</p></div></div></section><div class="button-row"><button class="secondary" data-action="back">이전</button><button class="primary" data-action="create">영상 제작</button></div></div><aside class="summary"><p class="eyebrow">제작 설정</p><h3>'+esc(carTitle()||"차량 정보")+'</h3><div class="summary-line"><span>사진</span><b>'+state.photos.length+'장</b></div><div class="summary-line"><span>스타일</span><b>'+esc(state.template)+'</b></div><div class="summary-line"><span>색상</span><b>'+esc(activePalette().name)+'</b></div><div class="summary-line"><span>길이·비율</span><b>'+state.duration+'초 · '+state.ratio+'</b></div><div class="summary-line"><span>해상도</span><b>'+state.resolution+'p</b></div><div class="summary-line"><span>음악</span><b>'+esc(state.music)+'</b></div><div class="summary-line"><span>내레이션</span><b>'+(state.voice?"사용":"없음")+'</b></div><div class="summary-line"><span>자막</span><b>'+(state.captions?"사용":"사용 안 함")+'</b></div><div class="side-tip"><span>저장</span><p>렌더링은 현재 브라우저에서 진행됩니다. 브라우저가 지원하는 MP4 또는 WebM으로 다운로드합니다.</p></div><button class="primary wide" data-action="create" '+(state.busy?"disabled":"")+'>영상 제작</button></aside></section>');
+ app.innerHTML=shell('<section class="editor-layout"><div class="editor-main"><div class="section-top"><div><h1>영상 설정</h1><p class="lead">스타일과 비율을 선택하고, 음성·음악·자막을 확인하세요.</p></div></div><section class="card"><p class="eyebrow">영상 스타일</p><div class="template-grid">'+choices+'</div></section><section class="card"><p class="eyebrow">브랜드 색상 조합</p><div class="palette-grid">'+paletteButtons+'</div></section><section class="card"><p class="eyebrow">화면 비율</p><div class="format-grid">'+ratios+'</div><div class="form-grid compact"><div class="setting-group"><span>출력 해상도</span><div class="choice-row">'+resolution+'</div></div><div class="setting-group"><span>영상 길이</span><div class="choice-row">'+durations+'</div><small class="hint">사진 '+state.photos.length+'장 기준 추천 '+recommendedDuration(state.photos.length)+'초 · 직접 변경 가능</small></div></div></section><section class="card"><p class="eyebrow">배경 음악</p><div class="choice-row">'+music+'</div><label class="range-row"><span>음악 음량</span><input id="music-volume" type="range" min="0" max="60" value="'+state.musicVolume+'"><b>'+state.musicVolume+'%</b></label><p class="hint">선택한 분위기에 맞춘 브라우저 생성 음악을 영상 오디오 트랙에 포함합니다.</p></section><section class="card"><p class="eyebrow">내레이션 · 차량 정보 자막</p><div class="voice-box"><label class="check-row"><input type="checkbox" data-action="voice" '+(state.voice?"checked":"")+'><span><b>내레이션 추가</b><small>'+esc(voiceLabel)+' · 차량 정보를 바탕으로 소개 원고를 만들고 영상에 음성을 추가합니다. 음성 파일을 올리거나 AI 음성 서버를 연결해 사용할 수 있습니다.</small></span></label><div class="form-grid"><label class="field">음성 파일<input id="voice-file" type="file" accept="audio/*"></label><div class="voice-actions"><button class="secondary" data-action="voice-preview">음성 미리 듣기</button><button class="text-button" data-action="script-preview">한국어 원고 보기</button></div></div><label class="check-row"><input type="checkbox" data-action="captions" '+(state.captions?"checked":"")+'><span><b>차량 정보 자막 표시</b><small>차량의 핵심 정보를 장면에 표시합니다.</small></span></label><div class="setting-group"><span>자막 스타일</span><div class="choice-row">'+captionStyles+'</div></div></div></section><div class="button-row"><button class="secondary" data-action="back">이전</button><button class="primary" data-action="create">영상 제작</button></div></div><aside class="summary"><p class="eyebrow">제작 설정</p><h3>'+esc(carTitle()||"차량 정보")+'</h3><div class="summary-line"><span>사진</span><b>'+state.photos.length+'장</b></div><div class="summary-line"><span>스타일</span><b>'+esc(state.template)+'</b></div><div class="summary-line"><span>색상</span><b>'+esc(activePalette().name)+'</b></div><div class="summary-line"><span>길이·비율</span><b>'+state.duration+'초 · '+state.ratio+'</b></div><div class="summary-line"><span>해상도</span><b>'+state.resolution+'p</b></div><div class="summary-line"><span>음악</span><b>'+esc(state.music)+'</b></div><div class="summary-line"><span>내레이션</span><b>'+(state.voice?"사용":"없음")+'</b></div><div class="summary-line"><span>자막</span><b>'+(state.captions?"사용":"사용 안 함")+'</b></div><div class="side-tip"><span>저장</span><p>렌더링은 현재 브라우저에서 진행됩니다. 브라우저가 지원하는 MP4 또는 WebM으로 다운로드합니다.</p></div><button class="primary wide" data-action="create" '+(state.busy?"disabled":"")+'>영상 제작</button></aside></section>');
  $(".palette[data-value='__custom__']")?.remove();
  const paletteCreate=$(".palette-create");if(paletteCreate){paletteCreate.className="small-choice palette-create-button";paletteCreate.textContent="＋ 내 팔레트 만들기";paletteCreate.style.marginTop="10px"}
- drawPreview();
+
 }
 function renderResult(){
  const ext=state.resultType.indexOf("mp4")>=0?"mp4":"webm";
@@ -295,15 +295,6 @@ function makeShareCopy(){
  const v=state.vehicle;
  return [carTitle(),priceText(),v.mileage?"주행거리 "+v.mileage:"",v.color?"색상 "+v.color:"",v.highlights.join(" · "),v.description,v.cta,"#중고차 #차량소개 #숏폼영상"].filter(Boolean).join("\n");
 }
-function drawPreview(){
- const box=$("#preview-phone");if(!box)return;
- const palette=activePalette();
- box.style.setProperty("--preview-accent",palette.a);
- box.style.setProperty("--preview-bg",palette.b);
- box.style.setProperty("--preview-text",palette.c);
- const photo=state.photos[0];
- box.innerHTML=(photo?'<img src="'+photo.url+'" alt="영상 미리보기 사진">':'<div class="empty-preview">차량 사진이 여기에 표시됩니다</div>')+'<div class="preview-gradient"></div><div class="preview-copy"><small>'+esc(state.vehicle.businessName||state.vehicle.dealer||"BOBAE CAR")+'</small><b>'+esc(carTitle()||"차량 소개")+'</b><span>'+esc(priceText())+'</span></div>';
-}
 function refreshSettingSummary(){
  const values={"내레이션":state.voice?"사용":"없음","자막":state.captions?"사용":"사용 안 함"};
  document.querySelectorAll(".summary-line").forEach(row=>{const label=row.querySelector("span")?.textContent;if(values[label])row.querySelector("b").textContent=values[label]});
@@ -311,7 +302,7 @@ function refreshSettingSummary(){
 function openCustomPalette(){
  const p=getCustomPalette()||{name:"내 팔레트",a:"#ef6d32",b:"#15212d",c:"#ffffff"};
  const fields=[["a","강조 색상"],["b","배경 색상"],["c","글자 색상"]].map(([key,label])=>'<label class="palette-color-field"><span>'+label+'</span><input type="color" data-palette-color="'+key+'" value="'+p[key]+'"><code data-palette-hex="'+key+'">'+p[key]+'</code></label>').join("");
- showModal("내 팔레트 만들기",'<p class="hint">강조·배경·글자 색을 정하면 미리보기와 제작 영상에 적용됩니다.</p><label class="field palette-name-field">팔레트 이름<input id="custom-palette-name" maxlength="20" value="'+esc(p.name)+'" placeholder="내 팔레트"></label><div class="palette-color-fields">'+fields+'</div><div class="custom-palette-preview" id="custom-palette-preview"><b>차량 소개</b><span>브랜드 색상 미리보기</span></div><div class="modal-actions"><button class="secondary" data-action="close-modal">취소</button><button class="primary" data-action="save-custom-palette">적용</button></div>');
+ showModal("내 팔레트 만들기",'<p class="hint">강조·배경·글자 색을 정하면 샘플과 완성 영상에 적용됩니다.</p><label class="field palette-name-field">팔레트 이름<input id="custom-palette-name" maxlength="20" value="'+esc(p.name)+'" placeholder="내 팔레트"></label><div class="palette-color-fields">'+fields+'</div><div class="custom-palette-preview" id="custom-palette-preview"><b>차량 소개</b><span>브랜드 색상 미리보기</span></div><div class="modal-actions"><button class="secondary" data-action="close-modal">취소</button><button class="primary" data-action="save-custom-palette">적용</button></div>');
  updateCustomPalettePreview();
 }
 function updateCustomPalettePreview(){
@@ -486,7 +477,7 @@ function act(action,el){
  if(action==="duration"){state.duration=Number(value);saveDraft();render();return}
  if(action==="resolution"){state.resolution=Number(value);saveDraft();render();return}
  if(action==="music"){state.music=value;saveDraft();render();return}
- if(action==="caption-style"){state.captionStyle=value;saveDraft();drawPreview();render();return}
+ if(action==="caption-style"){state.captionStyle=value;saveDraft();render();return}
  if(action==="voice-preview"){previewVoice();return}
  if(action==="script-preview"){showModal("한국어 내레이션 원고",'<p class="hint">입력된 차량 정보만 반영한 원고입니다. 확인되지 않은 상태 정보는 단정하지 않습니다.</p><div class="script-preview">'+esc(makeNarration())+'</div><button class="secondary wide" data-action="copy-script">원고 복사</button>');return}
  if(action==="copy-script"){navigator.clipboard?.writeText(makeNarration());toast("원고를 복사했습니다.");return}
@@ -509,7 +500,7 @@ function onInput(e){
    state.vehicle[key]=formatted;
    if(formatted!==t.value){t.value=formatted;t.setSelectionRange(caretForInput(formatted,charsBefore),caretForInput(formatted,charsBefore))}
   }else state.vehicle[key]=t.value;
-  saveDraft();if(state.step===3)drawPreview();if(state.step===2)refreshVehicleSummary();return
+  saveDraft();if(state.step===2)refreshVehicleSummary();return
  }
  if(t.id==="music-volume"){state.musicVolume=Number(t.value);const b=t.parentElement.querySelector("b");if(b)b.textContent=t.value+"%";saveDraft();return}
 }
@@ -517,12 +508,12 @@ app.addEventListener("input",onInput);
 app.addEventListener("change",e=>{
  const t=e.target;
  if(t.dataset.historyField){state.history[t.dataset.historyField]=t.value;saveDraft()}
- if(t.dataset.field){state.vehicle[t.dataset.field]=t.value;saveDraft();if(state.step===3)drawPreview();if(state.step===2)refreshVehicleSummary()}
+ if(t.dataset.field){state.vehicle[t.dataset.field]=t.value;saveDraft();if(state.step===2)refreshVehicleSummary()}
  if(t.id==="photo-input"){addFiles(t.files);t.value=""}
  if(t.id==="logo-file"){const file=t.files[0];if(file){state.logoUrl=URL.createObjectURL(file);state.logoName=file.name;state.logoImage=new Image();state.logoImage.src=state.logoUrl;render()}t.value=""}
  if(t.id==="voice-file"){state.narrationFile=t.files[0]||null;if(state.narrationFile){state.voice=true;toast("나레이션 파일을 선택했습니다.")}saveDraft();render()}
  if(t.dataset.action==="voice"){state.voice=t.checked;saveDraft();refreshSettingSummary()}
- if(t.dataset.action==="captions"){state.captions=t.checked;saveDraft();drawPreview();refreshSettingSummary()}
+ if(t.dataset.action==="captions"){state.captions=t.checked;saveDraft();refreshSettingSummary()}
 });
 document.addEventListener("click",e=>{
  const drop=e.target.closest("#drop-area");if(drop){photoInput.click();return}
