@@ -553,3 +553,36 @@
  .editor-main>.card .voice-box>.setting-group .choice-row{gap:6px}
  .editor-main>.card .voice-box>.setting-group .choice-pill{flex:1;justify-content:center;padding-inline:7px}
 }
+
+/* Video setup from brand palette through the create action */
+.palette-intro,.music-intro{margin:-3px 0 13px;font-size:11px;line-height:1.5}
+.palette{position:relative}
+.palette.selected::after{content:"✓";position:absolute;top:7px;right:7px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#f8ddca;color:#a95522;font-size:10px;font-weight:900}
+.output-setting-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 9px}
+.output-setting-heading b{font-size:13px;color:#454954}
+.output-setting-heading small{font-size:10px;color:#898d97}
+.music-option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.music-option{display:flex;min-width:0;min-height:66px;align-items:center;gap:9px;padding:10px;border:1px solid #e4e6ea;border-radius:13px;background:#fafbfc;color:#555963;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.music-option:hover{border-color:#eab58f;background:#fffaf6}
+.music-option.selected{border-color:#e18b50;background:#fff5ee;box-shadow:inset 0 0 0 1px #f0d2be}
+.music-option-icon{display:grid;flex:0 0 30px;place-items:center;width:30px;height:30px;border-radius:10px;background:#eef0f3;color:#777c87;font-size:16px;font-weight:800}
+.music-option.selected .music-option-icon{background:#f8ddca;color:#ae5b2a}
+.music-option-copy{display:grid;min-width:0;gap:3px}
+.music-option-copy b{font-size:11px;line-height:1.3;color:#3f434d}
+.music-option-copy small{font-size:9px;font-weight:500;line-height:1.4;color:#858993}
+.music-settings-card .range-row{margin-top:12px;padding:10px 12px;border:1px solid #e8e9ed;border-radius:12px;background:#fafbfc}
+.music-settings-card .range-row span{flex:0 0 auto;font-size:11px;font-weight:700;color:#555963}
+.music-settings-card .range-row b{flex:0 0 40px;text-align:right;font-size:11px;color:#ba652f}
+.editor-main>.button-row{justify-content:flex-end;margin-top:4px;padding-top:4px}
+.editor-main>.button-row .primary{min-width:180px}
+@media(max-width:680px){
+ .palette-intro,.music-intro{font-size:10px;margin-bottom:11px}
+ .output-setting-heading{align-items:flex-start;flex-direction:column;gap:3px}
+ .music-option-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .music-option{min-height:62px;gap:7px;padding:9px}
+ .music-option-icon{flex-basis:27px;width:27px;height:27px}
+ .music-option-copy small{font-size:9px}
+ .music-option:last-child{grid-column:1/-1}
+ .music-settings-card .range-row{gap:8px;padding:10px}
+ .editor-main>.button-row .primary{min-width:0}
+}
