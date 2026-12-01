@@ -158,8 +158,8 @@ function vehicleSummaryMarkup(){
   row('차체 · 색상',[v.body,v.color].filter(Boolean).join(' · ')),
   row('연료 · 변속기',[v.fuel,v.transmission].filter(Boolean).join(' · ')),
   row('구동 방식',v.drive),
-  row('배기량 · 최대 출력',v.engine&&v.power?summaryMeasure(v.engine,'cc')+' ('+summaryMeasure(v.power,'마력')+')':[summaryMeasure(v.engine,'cc'),summaryMeasure(v.power,'마력')].filter(Boolean).join(' ')),
-  row('최대 토크',summaryMeasure(v.torque,' kg·m')),
+  row('배기량',summaryMeasure(v.engine,'cc')),
+  row('최대 출력 · 최대 토크',[summaryMeasure(v.power,'마력'),summaryMeasure(v.torque,'kg·m')].filter(Boolean).join(' · ')),
   row('판매 방식',v.saleMethod),
   row('신차 가격',v.newPrice?new Intl.NumberFormat('ko-KR').format(Number(String(v.newPrice).replace(/[^0-9]/g,'')))+'만원':'')
  ].filter(Boolean).join('');
