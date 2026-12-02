@@ -271,8 +271,9 @@ function setVehicle(data){
  if(data.history)state.history=Object.assign({},state.history,data.history);
  saveDraft();
 }
-function openImportModal(){
- const text='<p class="hint">외부 매물 페이지를 새 탭에서 연 뒤, 아래 입력란에 복사한 내용을 붙여넣어 주세요. 브라우저 보안상 링크 내용을 자동으로 읽지는 않습니다.</p><textarea id="listing-text" rows="9" placeholder="제조사: BMW\n모델: X4\n세부 트림: 20i M Sport\n연식: 2022\n판매 가격: 3,890만원\n주행거리: 42000 km\n색상: 블랙\n상호명: 보배모터\n판매자명: 홍길동"></textarea><p class="hint">제조사·모델·연식·가격 등 인식 가능한 항목을 입력합니다. 적용 후 차량 정보를 확인해 주세요.</p><button class="primary wide" data-action="parse-listing">붙여넣은 정보 적용</button>';
+function openImportModal(url){
+ const link=url?'<a class="secondary import-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗ 매물 페이지 다시 열기</a>':"";
+ const text='<p class="hint">매물 페이지에서 차량 설명을 복사한 뒤 아래 입력란에 붙여넣어 주세요. 브라우저 보안상 링크 내용은 자동으로 읽을 수 없습니다.</p>'+link+'<textarea id="listing-text" rows="9" placeholder="제조사: BMW\n모델: X4\n세부 트림: 20i M Sport\n연식: 2022\n판매 가격: 3,890만원\n주행거리: 42000 km\n색상: 블랙\n상호명: 보배모터\n판매자명: 홍길동"></textarea><p class="hint">제조사·모델·연식·가격 등 인식 가능한 항목을 입력합니다. 적용 후 차량 정보를 확인해 주세요.</p><button class="primary wide" data-action="parse-listing">붙여넣은 정보 적용</button>';
  showModal("매물 정보 붙여넣기",text);
 }
 function showModal(title,body){
@@ -280,8 +281,12 @@ function showModal(title,body){
  document.body.insertAdjacentHTML("beforeend",'<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2>'+esc(title)+'</h2><button class="close" data-action="close-modal" aria-label="닫기">×</button></div>'+body+'</section></div>');
 }
 async function importListing(){
- const input=$("#listing-url");state.listingUrl=(input?.value||"").trim();saveDraft();
- if(!/^https?:\/\//i.test(state.listingUrl)){toast("먼저 http 또는 https 매물 링크를 입력하세요.");return}
+ const input=$("#listing-url"),raw=(input?.value||"").trim().replace(/^[<"']+|[>"']+$/g,"");
+ const candidate=/^[a-z][a-z\d+.-]*:\/\//i.test(raw)?raw:(raw?"https://"+raw:"");
+ let parsed;
+ try{parsed=new URL(candidate)}catch(_){toast("매물 주소를 확인해 주세요. 예: www.example.com/매물주소");input?.focus();return}
+ if(!["http:","https:"].includes(parsed.protocol)||!parsed.hostname.includes(".")){toast("http 또는 https 매물 주소를 입력해 주세요.");input?.focus();return}
+ state.listingUrl=parsed.href;if(input)input.value=state.listingUrl;saveDraft();
  if(importEndpoint){
   try{
    toast("매물 정보를 불러오는 중입니다.");
@@ -291,7 +296,7 @@ async function importListing(){
   }catch(err){console.error(err);toast("자동 가져오기에 실패했습니다. 링크를 열어 정보를 붙여넣어 주세요.");}
  }
  window.open(state.listingUrl,"_blank","noopener,noreferrer");
- openImportModal();
+ openImportModal(state.listingUrl);
 }
 function makeNarration(){
  const v=state.vehicle,parts=[];
