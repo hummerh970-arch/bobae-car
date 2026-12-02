@@ -496,7 +496,7 @@
 .scene-main{overflow-wrap:anywhere;font-size:12px;line-height:1.4;font-weight:800}
 .scene-detail{overflow-wrap:anywhere;color:inherit;font-size:10px;line-height:1.4;opacity:.76}
 .scene-rule{width:22px;height:2px;border-radius:2px;background:currentColor;opacity:.65}
-.template-color-panel{display:flex;min-width:0;flex-direction:column;padding:10px;border:1px solid #e5e6e9;border-radius:12px;background:#fafbfc}
+.template-color-panel{display:flex;min-width:0;flex-direction:column;padding:2px 0;border:0;border-radius:0;background:transparent}
 .template-color-title{margin:0 0 7px;color:#454954;font-size:12px;font-weight:800}
 .template-color-list{display:grid;gap:3px}
 .template-color-row{display:grid;min-width:0;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:7px;padding:2px 0}
@@ -556,9 +556,9 @@
  .scene-label{font-size:8px}
  .scene-main{font-size:11px}
  .scene-detail{font-size:9px}
- .template-color-panel{padding:10px}
+ .template-color-panel{padding:0}
  .template-color-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- .template-color-row{grid-template-columns:17px 1fr;grid-template-rows:auto auto;gap:2px 5px;padding:5px;border:1px solid #e7e8ec;border-radius:8px;background:#fff}
+ .template-color-row{grid-template-columns:17px 1fr;grid-template-rows:auto auto;gap:2px 5px;padding:3px 0;border:0;border-radius:0;background:transparent}
  .template-color-row small,.template-color-row b{grid-column:2}
  .template-color-row small{grid-row:1}
  .template-color-row b{grid-row:2;font-size:8px}
