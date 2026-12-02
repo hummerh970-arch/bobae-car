@@ -623,8 +623,10 @@
 .music-settings-card .range-row{margin-top:12px;padding:10px 12px;border:1px solid #e8e9ed;border-radius:12px;background:#fafbfc}
 .music-settings-card .range-row span{flex:0 0 auto;font-size:11px;font-weight:700;color:#555963}
 .music-settings-card .range-row b{flex:0 0 40px;text-align:right;font-size:11px;color:#ba652f}
-.editor-main>.button-row{justify-content:flex-end;margin-top:4px;padding-top:4px}
-.editor-main>.button-row .primary{min-width:180px}
+.summary-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff24;color:#adb3c3;font-size:11px;line-height:1.5}
+.summary-actions{display:grid;gap:8px;margin-top:14px}
+.summary-actions .primary{width:100%;min-height:44px;margin:0;padding:12px;border-radius:12px}
+.summary-actions .secondary{width:100%;min-height:40px;margin:0;padding:10px;border-color:#ffffff42;border-radius:12px;color:#fff}
 @media(max-width:680px){
  .music-intro{font-size:10px;margin-bottom:11px}
  .output-setting-heading{align-items:flex-start;flex-direction:column;gap:3px}
@@ -633,5 +635,4 @@
  .music-option-icon{flex-basis:27px;width:27px;height:27px}
  .music-option-copy b{font-size:9px}
  .music-settings-card .range-row{gap:8px;padding:10px}
- .editor-main>.button-row .primary{min-width:0}
 }
