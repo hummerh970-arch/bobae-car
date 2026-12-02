@@ -123,7 +123,7 @@ function renderStep1(){
   ["photos","▧","사진 직접 올리기"]
  ].map(([key,icon,title])=>'<button class="entry-mode '+(state.entryMode===key?"selected":"")+'" role="tab" aria-selected="'+(state.entryMode===key)+'" data-action="entry-mode" data-value="'+key+'"><span class="entry-icon">'+icon+'</span><b>'+title+'</b></button>').join("");
  const modePanel=state.entryMode==="link"
-  ? '<div class="entry-panel" role="tabpanel"><p class="mode-description">매물 주소를 입력해 열고, 매물 설명을 붙여 차량 정보를 가져올 수 있습니다.</p><div class="listing-row"><input id="listing-url" type="url" value="'+esc(state.listingUrl)+'" placeholder="보배드림 등 매물 URL 붙여넣기"><button class="secondary" data-action="import-listing">주소 확인</button></div><p class="hint">외부 사이트의 사진 자동 가져오기는 사이트 접근 정책과 연동 서버에 따라 제한될 수 있습니다.</p><button class="text-button" data-action="paste-listing">매물 설명 붙여넣기</button></div>'
+  ? '<div class="entry-panel" role="tabpanel"><p class="mode-description">매물 주소를 열어 설명을 복사한 뒤, 아래에 붙여넣어 정보를 적용하세요.</p><div class="listing-row"><input id="listing-url" type="url" value="'+esc(state.listingUrl)+'" placeholder="보배드림 등 매물 URL 붙여넣기"><button type="button" class="secondary" data-action="import-listing">매물 열기</button></div>'+(state.listingUrl?'<div class="listing-paste-inline"><label for="listing-text">매물 설명</label><textarea id="listing-text" rows="6" placeholder="제조사: BMW\n모델: X4\n세부 트림: 20i M Sport\n연식: 2022\n판매 가격: 3,890만원\n주행거리: 42000 km"></textarea><button type="button" class="secondary" data-action="parse-listing">붙여넣은 정보 적용</button></div>':'<p class="hint">주소를 열면 이곳에 붙여넣기 칸이 표시됩니다. 브라우저 보안상 외부 매물 정보를 자동으로 읽지는 않습니다.</p>')+'</div>'
   : '<div class="entry-panel" role="tabpanel"><p class="mode-description">매물 링크 없이 사진을 올리고, 다음 단계에서 차량 정보를 직접 입력합니다.</p></div>';
  const photoBlock='<div class="photo-upload"><div class="card-head"><div><h2 class="upload-title">사진 업로드</h2><p class="upload-description">여러 각도에서 촬영한 선명한 사진을 10~30장 올려주세요.</p></div><span class="status-badge">'+count+' / 30</span></div><div class="drop" id="drop-area" role="button" tabindex="0"><span class="upload-icon">＋</span><strong>사진을 여기에 끌어다 놓으세요</strong><small>클릭해서 선택 · JPG, PNG, WEBP · 장당 최대 20MB</small></div>'+(count?'<div class="photo-count"><span>드래그 또는 화살표로 장면 순서 변경</span><span>첫 번째 사진이 표지입니다</span></div><div class="thumb-grid">'+photoThumbs()+'</div>':'<div class="upload-note" style="display:flex;align-items:center;gap:8px;white-space:nowrap"><b>촬영 순서 추천</b><span>전면 3/4 · 측면 · 후면 · 실내 · 계기판 · 주요 옵션</span></div>')+'</div>';
  app.innerHTML=shell('<section class="page-grid"><div class="main-column"><div class="intro"><h1>영상 만들기</h1><p class="lead">사진을 올리고, 정보를 입력하면 바로 게시할 수 있는 릴스가 완성됩니다</p></div><section class="card vehicle-type-card"><div class="card-head"><div><p class="eyebrow">매물 유형</p><h2>어떤 매물을 등록하시나요?</h2><p class="type-description">유형을 선택하면 다음 단계의 차량 정보와 영상에 반영됩니다.</p></div><span class="type-selection" aria-live="polite">선택됨 · <b>'+esc(state.vehicle.listingType)+'</b></span></div><div class="vehicle-type-grid" role="group" aria-label="매물 유형">'+typeChoices+'</div></section><section class="card entry-card"><div class="card-head"><div><p class="eyebrow">매물 등록 방식</p><h2>어떤 방법으로 시작할까요?</h2></div></div><div class="entry-mode-grid" role="tablist" aria-label="매물 등록 방식">'+modeTabs+'</div>'+modePanel+photoBlock+'</section><button class="primary wide" data-action="next" '+(count<10?"disabled":"")+'>다음 · 차량 정보 ›</button></div><aside class="side-card"><p class="eyebrow">제작 단계</p><div class="mini-step active"><b>01</b><span>매물과 사진</span><small>10~30장 등록</small></div><div class="mini-step"><b>02</b><span>차량 정보</span><small>사실 정보와 판매자</small></div><div class="mini-step"><b>03</b><span>영상 설정</span><small>스타일·오디오·저장</small></div><div class="side-tip"><span>팁</span><p>첫 사진은 차량 전체가 잘 보이는 전면 또는 측면 사진으로 선택하세요.</p></div><p class="side-foot">현재 브라우저에서 작업 중</p></aside></section>');
@@ -271,11 +271,6 @@ function setVehicle(data){
  if(data.history)state.history=Object.assign({},state.history,data.history);
  saveDraft();
 }
-function openImportModal(url){
- const link=url?'<a class="secondary import-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗ 매물 페이지 다시 열기</a>':"";
- const text='<p class="hint">매물 페이지에서 차량 설명을 복사한 뒤 아래 입력란에 붙여넣어 주세요. 브라우저 보안상 링크 내용은 자동으로 읽을 수 없습니다.</p>'+link+'<textarea id="listing-text" rows="9" placeholder="제조사: BMW\n모델: X4\n세부 트림: 20i M Sport\n연식: 2022\n판매 가격: 3,890만원\n주행거리: 42000 km\n색상: 블랙\n상호명: 보배모터\n판매자명: 홍길동"></textarea><p class="hint">제조사·모델·연식·가격 등 인식 가능한 항목을 입력합니다. 적용 후 차량 정보를 확인해 주세요.</p><button class="primary wide" data-action="parse-listing">붙여넣은 정보 적용</button>';
- showModal("매물 정보 붙여넣기",text);
-}
 function showModal(title,body){
  const old=$(".modal-backdrop");if(old)old.remove();
  document.body.insertAdjacentHTML("beforeend",'<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2>'+esc(title)+'</h2><button class="close" data-action="close-modal" aria-label="닫기">×</button></div>'+body+'</section></div>');
@@ -296,7 +291,7 @@ async function importListing(){
   }catch(err){console.error(err);toast("자동 가져오기에 실패했습니다. 링크를 열어 정보를 붙여넣어 주세요.");}
  }
  window.open(state.listingUrl,"_blank","noopener,noreferrer");
- openImportModal(state.listingUrl);
+ renderStep1();
 }
 function makeNarration(){
  const v=state.vehicle,parts=[];
@@ -435,19 +430,31 @@ function showModal(title,body){
  const old=$(".modal-backdrop");if(old)old.remove();
  document.body.insertAdjacentHTML("beforeend",'<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2>'+esc(title)+'</h2><button class="close" data-action="close-modal" aria-label="닫기">×</button></div>'+body+'</section></div>');
 }
-function pasteModal(){
- showModal("매물 정보 붙여넣기",'<p class="hint">아래처럼 항목 이름과 값을 붙여넣으면 인식한 매물 정보가 입력됩니다.</p><textarea id="listing-text" rows="9" placeholder="제조사: BMW\n모델: X4\n세부 트림: 20i M Sport\n연식: 2022\n판매 가격: 3,890만원\n주행거리: 42000 km\n색상: 블랙\n상호명: 보배모터\n판매자명: 홍길동"></textarea><p class="hint">가져온 값은 제출 전에 직접 확인해 주세요.</p><button class="primary wide" data-action="parse-listing">붙여넣은 정보 적용</button>');
-}
 function parseListing(){
- const text=$("#listing-text")?.value||"",parsed=parseListingFields(text),history=parsed.history||{},out=Object.assign({},parsed);delete out.history;
- if(!Object.keys(out).length&&!Object.keys(history).length){toast("인식한 항목이 없습니다. ‘항목: 값’ 형식으로 입력해 주세요.");return}
- Object.assign(state.vehicle,out);Object.assign(state.history,history);saveDraft();$(".modal-backdrop")?.remove();state.step=2;render();toast("매물 정보 "+(Object.keys(out).length+Object.keys(history).length)+"개를 입력했습니다. 값을 확인해 주세요.");
+ try{
+  const text=$("#listing-text")?.value||"",parsed=parseListingFields(text),history=parsed.history||{},out=Object.assign({},parsed);delete out.history;
+  const count=Object.keys(out).length+Object.keys(history).length;
+  if(!count){toast("인식한 정보가 없습니다. 제조사: BMW처럼 항목명과 값을 함께 붙여넣어 주세요.");$("#listing-text")?.focus();return}
+  Object.assign(state.vehicle,out);Object.assign(state.history,history);saveDraft();state.step=2;render();toast("매물 정보 "+count+"개를 입력했습니다. 입력된 값을 확인해 주세요.");
+ }catch(err){console.error(err);toast("정보를 적용하지 못했습니다. 붙여넣은 내용을 확인하고 다시 시도해 주세요.");$("#listing-text")?.focus()}
 }
 function parseListingFields(text){
  const rules=[["make",/^(?:제조사|브랜드|maker|make)\s*[:：-]\s*(.+)$/i],["model",/^(?:모델명?|차명|model)\s*[:：-]\s*(.+)$/i],["trim",/^(?:세부\s*트림|트림|등급)\s*[:：-]\s*(.+)$/i],["year",/^(?:연식|연도|year)\s*[:：-]\s*(\d{4})/i],["newPrice",/^(?:신차\s*가격|신차가격|new\s*price)\s*[:：-]\s*([\d,]+)/i],["price",/^(?:판매\s*가격|가격|price)\s*[:：-]\s*([\d,]+)/i],["mileage",/^(?:주행거리|주행)\s*[:：-]\s*([\d,]+\s*(?:km|마일|mi)?)/i],["color",/^(?:외장\s*색상|색상|color)\s*[:：-]\s*(.+)$/i],["fuel",/^(?:연료|fuel)\s*[:：-]\s*(.+)$/i],["transmission",/^(?:변속기|미션|transmission)\s*[:：-]\s*(.+)$/i],["businessName",/^(?:상호명|상호|딜러명)\s*[:：-]\s*(.+)$/i],["dealer",/^(?:판매자명|판매자)\s*[:：-]\s*(.+)$/i],["phone",/^(?:전화번호|연락처|전화)\s*[:：-]\s*(.+)$/i],["address",/^(?:주소|매장\s*위치|address)\s*[:：-]\s*(.+)$/i],["saleMethod",/^(?:판매\s*방식|판매방식)\s*[:：-]\s*(.+)$/i],["engine",/^(?:배기량|engine)\s*[:：-]\s*(.+)$/i],["power",/^(?:최대\s*출력|출력|power)\s*[:：-]\s*(.+)$/i],["torque",/^(?:최대\s*토크|토크|torque)\s*[:：-]\s*(.+)$/i],["drive",/^(?:구동\s*방식|구동방식|drive)\s*[:：-]\s*(.+)$/i],["body",/^(?:차체\s*유형|차체|body)\s*[:：-]\s*(.+)$/i]];
  const out={},history={};
  const historyRules=[["accident",/^(?:사고\s*이력|사고\s*여부)\s*[:：-]\s*(.+)$/i],["flood",/^침수\s*이력\s*[:：-]\s*(.+)$/i],["totalLoss",/^전손\s*이력\s*[:：-]\s*(.+)$/i],["floodTotalLoss",/^(?:침수\s*[·/]\s*전손|침수\s*·\s*전손)\s*이력\s*[:：-]\s*(.+)$/i],["damage",/^(?:내차|내\s*차량)\s*피해\s*이력\s*[:：-]\s*(.+)$/i],["repair",/^수리\s*이력\s*[:：-]\s*(.+)$/i],["usage",/^(?:특수\s*용도|용도)\s*이력\s*[:：-]\s*(.+)$/i],["owners",/^(?:소유자\s*변경|소유자\s*수)\s*[:：-]\s*(.+)$/i],["warranty",/^보증\s*상태\s*[:：-]\s*(.+)$/i]];
- String(text).split(/\r?\n/).forEach(line=>{const clean=line.trim();for(const [key,re] of historyRules){const m=clean.match(re);if(m){history[key]=m[1].trim();break}}for(const [key,re] of rules){const m=clean.match(re);if(m){out[key]=m[1].trim();break}}});
+ const lines=String(text).split(/\r?\n/);
+ for(let i=0;i<lines.length;i++){
+  const clean=lines[i].trim();if(!clean)continue;
+  let found=false;
+  for(const [key,re] of historyRules){const m=clean.match(re);if(m){history[key]=m[1].trim();found=true;break}}
+  for(const [key,re] of rules){const m=clean.match(re);if(m){out[key]=m[1].trim();found=true;break}}
+  if(found||i+1>=lines.length)continue;
+  const next=lines[i+1].trim();if(!next)continue;
+  const pair=clean+": "+next;
+  for(const [key,re] of historyRules){const m=pair.match(re);if(m){history[key]=m[1].trim();found=true;break}}
+  for(const [key,re] of rules){const m=pair.match(re);if(m){out[key]=m[1].trim();found=true;break}}
+  if(found)i++;
+ }
  ["price","newPrice","mileage","engine","power","torque"].forEach(key=>{if(out[key])out[key]=formatGroupedValue(out[key])});
  if(Object.keys(history).length)out.history=history;return out;
 }
@@ -467,7 +474,6 @@ function act(action,el){
  if(action==="import-listing"){importListing();return}
  if(action==="entry-mode"){state.entryMode=value;saveDraft();render();return}
  if(action==="vehicle-type"){state.vehicle.listingType=value;saveDraft();render();return}
- if(action==="paste-listing"){pasteModal();return}
  if(action==="parse-listing"){parseListing();return}
  if(action==="logo-add"){document.querySelector("#logo-file")?.click();return}
  if(action==="remove"){URL.revokeObjectURL(state.photos[index].url);state.photos.splice(index,1);render();return}
