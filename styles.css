@@ -577,9 +577,11 @@
 .editor-main>.card .voice-box{display:grid;gap:10px;margin:0;padding:0;border:0;border-radius:0;background:transparent}
 .editor-main>.card .voice-box>.check-row{align-items:center;gap:11px;margin:0;padding:13px 14px;border:1px solid #e8e9ed;border-radius:13px;background:#fafbfc;color:#424651}
 .editor-main>.card .voice-box>.check-row input{flex:0 0 17px;width:17px;height:17px;margin:0;accent-color:var(--orange)}
+.editor-main>.card .voice-box>.check-row input:disabled{cursor:not-allowed;opacity:.45}
 .editor-main>.card .voice-box>.check-row span{display:block;min-width:0}
 .editor-main>.card .voice-box>.check-row b{display:block;font-size:13px;line-height:1.4}
 .editor-main>.card .voice-box>.check-row small{display:block;margin-top:3px;color:#858993;font-size:11px;font-weight:500;line-height:1.5}
+.editor-main>.card .voice-box>.check-row .voice-status{color:#a35c30;font-size:10px;font-weight:700}
 .editor-main>.card .voice-box>.form-grid{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:0;padding:13px;border:1px solid #e8e9ed;border-radius:13px;background:#fff}
 .editor-main>.card .voice-box>.form-grid .field{min-width:0;gap:7px;color:#585c66;font-size:11px}
 .editor-main>.card .voice-box>.form-grid .field input[type=file]{height:40px;padding:7px 9px;border-radius:10px;font-size:11px}
@@ -587,6 +589,7 @@
 .editor-main>.card .voice-actions .secondary{min-height:38px;padding:8px 11px;border-radius:10px;font-size:11px;white-space:nowrap}
 .editor-main>.card .voice-actions .text-button{min-height:36px;padding:7px 2px;font-size:11px}
 .editor-main>.card .voice-box>.setting-group{gap:10px;margin:0;padding:13px;border:1px solid #e8e9ed;border-radius:13px;background:#fafbfc;color:#454954}
+.editor-main>.card .voice-box>.caption-style-control.is-hidden{display:none}
 .editor-main>.card .voice-box>.setting-group>span{font-size:12px;font-weight:800}
 .editor-main>.card .voice-box>.setting-group .choice-row{gap:8px}
 .editor-main>.card .voice-box>.setting-group .choice-pill{min-height:36px;padding:7px 12px;font-size:11px}
