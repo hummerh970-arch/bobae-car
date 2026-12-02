@@ -58,7 +58,7 @@ function getCustomPalette(){
  return {name:String(p.name||"내 팔레트").trim().slice(0,20)||"내 팔레트",a:validHex(p.a,"#ef6d32"),b:validHex(p.b,"#15212d"),c:validHex(p.c,"#ffffff")};
 }
 function activePalette(){return state.selectedPreset==="__custom__"&&getCustomPalette()?getCustomPalette():(palettes.find(p=>p.name===state.selectedPreset)||palettes[0])}
-const musicStyles = ["시네마틱","에너지","프레젠테이션","어쿠스틱","음악 없음"];
+const musicStyles = ["프레젠테이션","에너지","시네마틱","어쿠스틱","음악 없음"];
 const formats = {"9:16":[720,1280],"1:1":[960,960],"16:9":[1280,720]};
 let ttsReady = false;
 let dragIndex = -1;
