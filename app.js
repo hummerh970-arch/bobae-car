@@ -45,10 +45,7 @@ const palettes = [
  {name:"딥 그린", a:"#55a879", b:"#152b24", c:"#f5fbf7"},
  {name:"어반 퍼플", a:"#9b78e5", b:"#211c35", c:"#faf7ff"},
  {name:"샌드 베이지", a:"#c99d67", b:"#352a20", c:"#fff9ef"},
- {name:"아이스 민트", a:"#50bdb1", b:"#173431", c:"#f3fffd"},
- {name:"코랄 핑크", a:"#ed7890", b:"#38212a", c:"#fff7f8"},
- {name:"선셋 골드", a:"#efa640", b:"#332513", c:"#fff9ec"},
- {name:"모노 블랙", a:"#c6c9d1", b:"#16181d", c:"#ffffff"}
+ {name:"아이스 민트", a:"#50bdb1", b:"#173431", c:"#f3fffd"}
 ];
 if(!templates.some(t=>t.name===state.template))state.template=templates[0].name;
 if(state.selectedPreset!=="__custom__"&&!palettes.some(p=>p.name===state.selectedPreset))state.selectedPreset="";
