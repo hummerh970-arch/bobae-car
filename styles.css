@@ -483,12 +483,12 @@
 .palette-create>b{font-size:9px;line-height:1.2}
 .palette-create>small{display:none}
 .template-composition-layout{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:13px;align-items:stretch}
-.template-composition-layout .scene-preview{min-width:0;align-content:start}
+.template-composition-layout .scene-preview{min-width:0;min-height:220px;height:100%;grid-auto-rows:minmax(220px,1fr);align-content:stretch}
 .composition-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 .composition-heading .eyebrow{margin:0}
 .active-palette-chip{display:inline-flex;max-width:55%;align-items:center;gap:6px;overflow:hidden;padding:5px 9px;border:1px solid #e5e6e9;border-radius:18px;background:#fafbfc;color:#555963;font-size:10px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
 .active-palette-chip i{width:11px;height:11px;flex:0 0 11px;border:1px solid #dfe1e5;border-radius:50%}
-.template-composition-layout .scene{justify-content:space-between;align-items:stretch;gap:10px;padding:11px;font-family:inherit;text-align:left}
+.template-composition-layout .scene{height:100%;aspect-ratio:auto;justify-content:space-between;align-items:stretch;gap:10px;padding:11px;font-family:inherit;text-align:left}
 .scene-head{display:flex;min-width:0;align-items:center;gap:7px}
 .scene-index{display:grid;flex:0 0 21px;width:21px;height:21px;place-items:center;border:1px solid #ffffff45;border-radius:7px;background:#ffffff18;font-size:9px;font-weight:800;letter-spacing:.2px}
 .scene-label{overflow:hidden;font-size:9px;font-weight:700;letter-spacing:.35px;text-overflow:ellipsis;white-space:nowrap}
@@ -548,6 +548,8 @@
  .palette-create .palette-plus{width:17px;height:17px;font-size:13px}
  .palette-create>b{font-size:7px}
  .template-composition-layout{grid-template-columns:1fr;gap:10px}
+ .template-composition-layout .scene-preview{min-height:0;height:auto;grid-auto-rows:auto;align-content:start}
+ .template-composition-layout .scene{height:auto;aspect-ratio:9/14}
  .composition-heading{margin-bottom:9px}
  .active-palette-chip{max-width:48%;font-size:9px}
  .template-composition-layout .scene{gap:8px;padding:9px}
