@@ -35,7 +35,7 @@ node server.cjs
 
 ## 실제 연결 범위와 한계
 
-- 링크 입력은 외부 매물 페이지를 새 탭으로 열고, 사용자가 복사한 라벨형 텍스트를 입력 폼에 반영합니다. 브라우저 CORS·사이트 접근 차단을 우회하는 크롤러는 이 공개 정적 배포에 포함되어 있지 않습니다. 완전 자동 수집은 해당 사이트 이용 조건을 지키는 별도 서버 API가 필요합니다.
+- 매물 URL은 외부 페이지를 새 탭으로 열지 않습니다. `listingImportEndpoint`가 연결되어 있을 때만 서버가 해당 URL의 매물 정보와 사진을 함께 가져옵니다. 정적 GitHub Pages 자체는 외부 페이지를 읽거나 사진을 내려받을 수 없으므로, 서버 연결이 없으면 데이터를 적용하지 않습니다.
 - 한국어 기기 음성 미리듣기는 브라우저의 Speech Synthesis를 사용합니다. 영상에 음성을 넣으려면 음성 파일을 올리거나 별도 TTS API가 연결되어 있어야 합니다. AI TTS는 API 키를 서버 환경 변수로 보관하는 백엔드가 필요합니다.
 - SNS 계정 자동 게시 기능은 연결하지 않았습니다. 영상 파일과 게시 문구를 내려받아 직접 게시합니다.
 - 음악 4종(The Boss, Vastness, Tapis, Piano Reflections)은 Mixkit CDN에서 스트리밍하며, 고정 기본 음량을 미리듣기와 영상 오디오에 동일하게 적용합니다. 인터넷 연결이 필요합니다. 이용 범위는 [Mixkit Stock Music Free License](https://mixkit.co/license/modal/musicFree/)를 따릅니다.
@@ -45,10 +45,10 @@ node server.cjs
 
 `config.js`에 공개 HTTPS 엔드포인트 주소만 설정할 수 있습니다.
 
-- `listingImportEndpoint`: `POST { url }` 요청을 받고 차량 데이터를 JSON으로 반환하는 백엔드
+- `listingImportEndpoint`: `POST { "url": "https://..." }`를 받는 HTTPS 백엔드. 응답은 요청한 주소와 정확히 같은 `sourceUrl`, 필수 차량 정보 `vehicle.make`, `vehicle.model`, `vehicle.year`, `vehicle.price`, 그리고 `photos` 배열을 포함해야 합니다. 각 사진은 `{ "dataUrl": "data:image/jpeg;base64,...", "name": "front.jpg" }` 형태로 반환합니다. 필수 정보 또는 사진이 빠지거나 `sourceUrl`이 다르면 앱은 기존 입력을 바꾸지 않고 가져오기를 중단합니다.
 - `ttsEndpoint`: `POST { text, language: "ko-KR" }` 요청에 MP3 바이트를 반환하고 `GET <endpoint>/status`에 `{ "ready": true }`를 반환하는 백엔드
 
-CORS 허용 출처를 배포 도메인으로 제한하고 요청량과 업로드 크기를 관리하세요. API 키·비밀번호를 GitHub 저장소, Pages 정적 설정, 브라우저 코드에 커밋하지 마세요.
+CORS 허용 출처를 배포 도메인으로 제한하고 요청량과 업로드 크기를 관리하세요. 현재 `config.js`의 `listingImportEndpoint`는 빈 값이므로 자동 매물·사진 가져오기는 아직 연결되어 있지 않습니다. API 키·비밀번호를 GitHub 저장소, Pages 정적 설정, 브라우저 코드에 커밋하지 마세요.
 
 ## 배포
 

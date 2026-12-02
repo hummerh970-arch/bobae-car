@@ -638,5 +638,4 @@
  .music-option-copy b{font-size:9px}
  .music-settings-card .range-row{gap:8px;padding:10px}
 }
-.import-source-link{display:block;width:fit-content;margin:0 0 12px;padding:9px 12px;border-radius:10px;color:#c96524;text-decoration:none;font-size:12px;font-weight:700}
-.listing-paste-inline{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #ececf0}.listing-paste-inline label{color:#696d77;font-size:12px;font-weight:700}.listing-paste-inline textarea{width:100%;min-height:118px;resize:vertical;border:1px solid #d8d9de;border-radius:11px;background:#fff;padding:11px 12px;color:#262934;font-family:inherit;font-size:13px;line-height:1.55;outline:none}.listing-paste-inline textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #e77a2f22}.listing-paste-inline .secondary{justify-self:end;padding:9px 14px;border-radius:10px;font-size:12px}
+.listing-import-status{margin-top:8px;padding:9px 11px;border-radius:10px;background:#f6f7f9;color:#696d77}
