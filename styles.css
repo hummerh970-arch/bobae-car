@@ -608,7 +608,7 @@
 .output-setting-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 9px}
 .output-setting-heading b{font-size:13px;color:#454954}
 .output-setting-heading small{font-size:10px;color:#898d97}
-.music-option-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.editor-main>.music-settings-card>.music-option-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .music-option{display:flex;min-width:0;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 7px;border:1px solid #e4e6ea;border-radius:13px;background:#fafbfc;color:#555963;text-align:center;transition:border-color .15s,background .15s,box-shadow .15s}
 .music-option:hover{border-color:#eab58f;background:#fffaf6}
 .music-option.selected{border-color:#e18b50;background:#fff5ee;box-shadow:inset 0 0 0 1px #f0d2be}
@@ -625,7 +625,7 @@
 @media(max-width:680px){
  .music-intro{font-size:10px;margin-bottom:11px}
  .output-setting-heading{align-items:flex-start;flex-direction:column;gap:3px}
- .music-option-grid{grid-auto-flow:column;grid-auto-columns:minmax(100px,1fr);grid-template-columns:none;gap:7px;overflow-x:auto;padding-bottom:3px;scroll-snap-type:x mandatory}
+ .editor-main>.music-settings-card>.music-option-grid{grid-auto-flow:column;grid-auto-columns:minmax(100px,1fr);grid-template-columns:none;gap:7px;overflow-x:auto;padding-bottom:3px;scroll-snap-type:x mandatory}
  .music-option{min-height:82px;gap:5px;padding:8px 6px;scroll-snap-align:start}
  .music-option-icon{flex-basis:27px;width:27px;height:27px}
  .music-option-copy b{font-size:9px}
