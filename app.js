@@ -3,7 +3,8 @@ const photoInput = document.querySelector("#photo-input");
 const logoInput = document.querySelector("#logo-input");
 const cfg = window.BOBAECAR_CONFIG || {};
 const ttsEndpoint = cfg.ttsEndpoint || "";
-const importEndpoint = cfg.listingImportEndpoint || "";
+const importEndpoint = cfg.listingImportEndpoint || (/\.github\.io$/i.test(location.hostname) ? "" : "/api/listing-import");
+let importReady = false;
 const $ = (s, root=document) => root.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MUSIC_DEFAULT_GAIN = 0.24;
@@ -117,13 +118,13 @@ function renderStep1(){
  const count=state.photos.length;
  const vehicleTypes=["중고차","트럭·특장","버스","오토바이","캠핑카","카라반","건설기계","물류·운반 장비","트레일러","기타"];
  const typeChoices=vehicleTypes.map(type=>'<button type="button" class="vehicle-type '+(state.vehicle.listingType===type?"selected":"")+'" data-action="vehicle-type" data-value="'+esc(type)+'" aria-pressed="'+(state.vehicle.listingType===type)+'"><span class="vehicle-type-icon '+(type==="기타"?"icon-other":"")+'" aria-hidden="true">'+vehicleTypeIcon(type)+'</span><span>'+esc(type)+'</span></button>').join("");
- const importNotice=state.importStatus?'<p class="hint listing-import-status">'+esc(state.importStatus)+'</p>':'<p class="hint listing-import-status">'+(importEndpoint?'매물 정보와 사진을 함께 가져옵니다. 주소와 일치하는 정보가 확인되지 않으면 기존 입력은 바뀌지 않습니다.':'자동 가져오기 서버가 아직 연결되지 않았습니다. 사진을 직접 올리고 차량 정보는 다음 단계에서 입력해 주세요.')+'</p>';
+ const importNotice=state.importStatus?'<p class="hint listing-import-status">'+esc(state.importStatus)+'</p>':'<p class="hint listing-import-status">'+(importReady?'매물 정보와 사진을 함께 가져옵니다. 주소와 일치하는 정보가 확인되지 않으면 기존 입력은 바뀌지 않습니다.':(importEndpoint?'가져오기 서버에 연결할 수 없습니다. 서버 배포가 끝나면 자동으로 사용할 수 있습니다.':'자동 가져오기 서버가 아직 연결되지 않았습니다. 사진을 직접 올리고 차량 정보는 다음 단계에서 입력해 주세요.'))+'</p>';
  const modeTabs=[
   ["link","↗","매물 링크 붙여넣기"],
   ["photos","▧","사진 직접 올리기"]
  ].map(([key,icon,title])=>'<button class="entry-mode '+(state.entryMode===key?"selected":"")+'" role="tab" aria-selected="'+(state.entryMode===key)+'" data-action="entry-mode" data-value="'+key+'"><span class="entry-icon">'+icon+'</span><b>'+title+'</b></button>').join("");
  const modePanel=state.entryMode==="link"
-  ? '<div class="entry-panel" role="tabpanel"><p class="mode-description">'+(importEndpoint?'매물 주소를 입력하고 ‘정보 가져오기’를 누르면 차량 정보와 등록 사진을 함께 불러옵니다.':'매물 링크 자동 가져오기는 서버 연결 후 사용할 수 있습니다.')+'</p><div class="listing-row"><input id="listing-url" type="url" value="'+esc(state.listingUrl)+'" placeholder="보배드림 등 매물 URL 붙여넣기"><button type="button" class="secondary" data-action="import-listing" '+(state.busy||!importEndpoint?'disabled':'')+'>정보 가져오기</button></div>'+importNotice+'</div>'
+  ? '<div class="entry-panel" role="tabpanel"><p class="mode-description">'+(importReady?'보배드림 매물 주소를 입력하고 ‘정보 가져오기’를 누르면 차량 정보와 등록 사진을 함께 불러옵니다.':'매물 링크 자동 가져오기는 서버 연결 후 사용할 수 있습니다.')+'</p><div class="listing-row"><input id="listing-url" type="url" value="'+esc(state.listingUrl)+'" placeholder="보배드림 사이버매장 매물 주소 붙여넣기"><button type="button" class="secondary" data-action="import-listing" '+(state.busy||!importReady?'disabled':'')+'>정보 가져오기</button></div>'+importNotice+'</div>'
   : '<div class="entry-panel" role="tabpanel"><p class="mode-description">매물 링크 없이 사진을 올리고, 다음 단계에서 차량 정보를 직접 입력합니다.</p></div>';
  const photoBlock='<div class="photo-upload"><div class="card-head"><div><h2 class="upload-title">사진 업로드</h2><p class="upload-description">여러 각도에서 촬영한 선명한 사진을 10~30장 올려주세요.</p></div><span class="status-badge">'+count+' / 30</span></div><div class="drop" id="drop-area" role="button" tabindex="0"><span class="upload-icon">＋</span><strong>사진을 여기에 끌어다 놓으세요</strong><small>클릭해서 선택 · JPG, PNG, WEBP · 장당 최대 20MB</small></div>'+(count?'<div class="photo-count"><span>드래그 또는 화살표로 장면 순서 변경</span><span>첫 번째 사진이 표지입니다</span></div><div class="thumb-grid">'+photoThumbs()+'</div>':'<div class="upload-note" style="display:flex;align-items:center;gap:8px;white-space:nowrap"><b>촬영 순서 추천</b><span>전면 3/4 · 측면 · 후면 · 실내 · 계기판 · 주요 옵션</span></div>')+'</div>';
  app.innerHTML=shell('<section class="page-grid"><div class="main-column"><div class="intro"><h1>영상 만들기</h1><p class="lead">사진을 올리고, 정보를 입력하면 바로 게시할 수 있는 릴스가 완성됩니다</p></div><section class="card vehicle-type-card"><div class="card-head"><div><p class="eyebrow">매물 유형</p><h2>어떤 매물을 등록하시나요?</h2><p class="type-description">유형을 선택하면 다음 단계의 차량 정보와 영상에 반영됩니다.</p></div><span class="type-selection" aria-live="polite">선택됨 · <b>'+esc(state.vehicle.listingType)+'</b></span></div><div class="vehicle-type-grid" role="group" aria-label="매물 유형">'+typeChoices+'</div></section><section class="card entry-card"><div class="card-head"><div><p class="eyebrow">매물 등록 방식</p><h2>어떤 방법으로 시작할까요?</h2></div></div><div class="entry-mode-grid" role="tablist" aria-label="매물 등록 방식">'+modeTabs+'</div>'+modePanel+photoBlock+'</section><button class="primary wide" data-action="next" '+(count<10?"disabled":"")+'>다음 · 차량 정보 ›</button></div><aside class="side-card"><p class="eyebrow">제작 단계</p><div class="mini-step active"><b>01</b><span>매물과 사진</span><small>10~30장 등록</small></div><div class="mini-step"><b>02</b><span>차량 정보</span><small>사실 정보와 판매자</small></div><div class="mini-step"><b>03</b><span>영상 설정</span><small>스타일·오디오·저장</small></div><div class="side-tip"><span>팁</span><p>첫 사진은 차량 전체가 잘 보이는 전면 또는 측면 사진으로 선택하세요.</p></div><p class="side-foot">현재 브라우저에서 작업 중</p></aside></section>');
@@ -299,7 +300,7 @@ async function applyListingPayload(data){
  if(!sourceMatches)throw new Error("서버가 입력한 주소와 같은 매물인지 확인하지 못했습니다. 다른 매물 정보는 적용하지 않았습니다.");
  const keys=["listingType","make","model","trim","year","newPrice","price","currency","saleMethod","mileage","power","torque","engine","transmission","fuel","drive","body","color","businessName","dealer","phone","address","description","cta","inquiryUrl"];
  const fieldCount=keys.filter(k=>v[k]!=null&&String(v[k]).trim()!=="").length+Object.keys(data.history||v.history||{}).length+(Array.isArray(data.highlights)?data.highlights.length:(Array.isArray(v.highlights)?v.highlights.length:0));
- const required=["make","model","year","price"];
+ const required=["make","model","year"];
  if(required.some(k=>v[k]==null||String(v[k]).trim()===""))throw new Error("필수 차량 정보가 모두 확인되지 않아 적용하지 않았습니다.");
  const photos=await prepareImportedPhotos(data);
  if(!photos.length)throw new Error("매물 사진을 찾지 못해 가져오기를 완료하지 않았습니다.");
@@ -323,13 +324,19 @@ async function importListing(){
  try{parsed=new URL(candidate)}catch(_){toast("매물 주소를 확인해 주세요. 예: www.example.com/매물주소");input?.focus();return}
  if(!["http:","https:"].includes(parsed.protocol)||!parsed.hostname.includes(".")){toast("http 또는 https 매물 주소를 입력해 주세요.");input?.focus();return}
  state.listingUrl=parsed.href;if(input)input.value=state.listingUrl;saveDraft();
- if(!importEndpoint){state.importStatus="자동 매물 가져오기 서버가 연결되지 않았습니다. 사진 직접 올리기 또는 차량 정보 직접 입력을 이용해 주세요.";saveDraft();renderStep1();toast("자동 매물 가져오기 서버가 아직 연결되지 않았습니다.");return}
+ if(!importEndpoint||!importReady){state.importStatus="가져오기 서버에 연결할 수 없습니다. 사진을 직접 올리고 차량 정보는 다음 단계에서 입력해 주세요.";saveDraft();renderStep1();toast(state.importStatus);return}
  state.busy=true;state.importStatus="매물 정보와 사진을 가져오는 중입니다.";saveDraft();renderStep1();toast(state.importStatus);
  try{
-  const res=await fetch(importEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:state.listingUrl})});
+  const res=await fetch(importEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:state.listingUrl}),signal:AbortSignal.timeout(120000)});
   if(!res.ok)throw new Error("매물 가져오기 서버 응답 "+res.status);
   await applyListingPayload(await res.json());
  }catch(err){console.error(err);state.busy=false;state.importStatus=err.message||"매물 정보를 가져오지 못했습니다.";saveDraft();renderStep1();toast(state.importStatus)}
+}
+async function checkListingImporter(){
+ if(!importEndpoint){importReady=false;return}
+ try{const response=await fetch(importEndpoint.replace(/\/$/,"")+"/status",{cache:"no-store",signal:AbortSignal.timeout(8000)});const status=await response.json();importReady=response.ok&&status.ready===true}
+ catch{importReady=false}
+ if(state.step===1)renderStep1();
 }
 function makeNarration(){
  const v=state.vehicle,parts=[];
@@ -546,6 +553,6 @@ app.addEventListener("drop",e=>{const target=e.target.closest("[data-drag]");if(
 photoInput.addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});
 function init(){
  if(ttsEndpoint){fetch(ttsEndpoint.replace(/\/$/,"")+"/status").then(r=>r.json()).then(x=>{ttsReady=Boolean(x.ready);render()}).catch(()=>{ttsReady=false})}
- saveDraft();render();
+ saveDraft();render();checkListingImporter();
 }
 init();
