@@ -1,0 +1,23 @@
+[Unit]
+Description=BOBAE CAR listing import API
+After=network.target
+
+[Service]
+Type=simple
+User=bobae-import
+Group=bobae-import
+WorkingDirectory=/opt/bobae-car
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4173
+Environment=BOBAECAR_ALLOWED_ORIGINS=https://hummerh970-arch.github.io
+ExecStart=/usr/bin/node /opt/bobae-car/server.cjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

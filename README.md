@@ -43,13 +43,15 @@ node server.cjs
 
 ## 매물 가져오기 서버
 
-GitHub Pages는 정적 호스팅이므로 외부 매물 사이트를 직접 읽을 수 없습니다. 저장소의 `render.yaml`은 보배드림 사이버매장 전용 Node 서버를 Render에 배포하도록 준비되어 있습니다. 배포된 API는 `config.js`의 `listingImportEndpoint`에 연결됩니다.
+GitHub Pages는 정적 호스팅이므로 외부 매물 사이트를 직접 읽을 수 없습니다. Ubuntu VPS의 Node API가 보배드림 매물 정보를 읽고 등록 사진을 브라우저에 전달합니다. 가져오는 사진을 VPS 디스크나 PostgreSQL에 저장하지 않습니다.
 
 - 현재 지원 주소는 보배드림 사이버매장 상세 URL입니다. 서버는 허용된 보배드림 페이지와 해당 매물에 연결된 JPG 사진만 요청합니다. 매물 페이지가 가격 상담으로 표시하면 가격은 비워 둡니다. 지원되지 않는 사이트, 삭제된 매물, 접근 제한, 형식이 맞지 않는 사진은 오류를 표시하며 입력 중인 기존 매물 정보는 덮어쓰지 않습니다.
-- Render 무료 서비스는 비활성 상태가 이어지면 잠들 수 있어 첫 요청에 시작 대기 시간이 생길 수 있습니다. 안정적으로 자주 쓸 운영 서비스라면 상시 실행 서버를 사용하는 편이 좋습니다.
-- `ttsEndpoint`: `POST { text, language: "ko-KR" }` 요청에 MP3 바이트를 반환하고 `GET <endpoint>/status`에 `{ "ready": true }`를 반환하는 백엔드
+- VPS API 주소는 `https://121.78.125.73/api/listing-import`입니다. IP 주소용 HTTPS 인증서를 설치한 뒤에만 브라우저에서 연결할 수 있습니다.
+- `deploy/bobae-import.service`는 API를 로컬 전용 포트 4173에서 실행하고, `deploy/nginx-bobae-import.conf`는 HTTPS API 경로만 Nginx가 전달하도록 설정합니다. PostgreSQL·Redis 연결은 사용하지 않습니다.
+- IP 주소 인증서 발급에는 Certbot 5.4 이상과 Let's Encrypt `shortlived` 프로필이 필요합니다. 인증서 유효기간은 약 6일이므로 자동 갱신과 갱신 후 Nginx reload가 필요합니다. [Let's Encrypt Certbot 안내](https://letsencrypt.org/2026/03/11/shorter-certs-certbot.html)
+- 서버 설치 순서는 [`deploy/SETUP.md`](deploy/SETUP.md)에 있습니다.
 
-서버는 GitHub Pages 도메인을 CORS 허용 목록에 두고, 출처별 요청량과 페이지·사진 크기를 제한합니다. API 키·비밀번호를 GitHub 저장소, Pages 정적 설정, 브라우저 코드에 커밋하지 마세요.
+서버는 GitHub Pages 도메인을 CORS 허용 목록에 두고, 출처별 요청량과 페이지·사진 크기를 제한합니다. API 키·비밀번호를 GitHub 저장소, Pages 정적 설정, 브라우저 코드에 커밋하지 마세요. 서버 SSH·DB 비밀번호도 환경 변수나 저장소에 넣지 않습니다.
 
 ## 배포
 
