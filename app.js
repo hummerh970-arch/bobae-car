@@ -328,8 +328,9 @@ async function importListing(){
  state.busy=true;state.importStatus="매물 정보와 사진을 가져오는 중입니다.";saveDraft();renderStep1();toast(state.importStatus);
  try{
   const res=await fetch(importEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:state.listingUrl}),signal:AbortSignal.timeout(120000)});
-  if(!res.ok)throw new Error("매물 가져오기 서버 응답 "+res.status);
-  await applyListingPayload(await res.json());
+  const payload=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(payload.error||"매물 정보를 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+  await applyListingPayload(payload);
  }catch(err){console.error(err);state.busy=false;state.importStatus=err.message||"매물 정보를 가져오지 못했습니다.";saveDraft();renderStep1();toast(state.importStatus)}
 }
 async function checkListingImporter(){
